@@ -1,0 +1,34 @@
+ATLAS DE AETHRIA - VERIFICACIO 30/11/2026
+Node: v24.13.0
+
+node --check server/index.js
+OK
+
+node --test server/tests/production.test.js
+✔ 100 boards and 6000 rolls preserve production, ownership and capital garrisons (29.6502ms)
+✔ purchase, upgrade costs and limits, recruitment, movement and capture (0.9375ms)
+✔ two HTTP clients play 60 turns, replayed actions grant no extra troops, and both see the result (206.5786ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.3144
+
+node server/tests/opening-balance.js
+
+Resultado de 5000 aperturas con AttackReadyTurn:
+  J1 gana antes del turno de J2: 0 / 5000 (0.0 %)
+  Anterior sin restricción:       ~84,7 %
+  Diferencia:                     -84.7 pp
+
+✅ La restricción AttackReadyTurn bloquea eficazmente el rush de apertura.
+
+ATLAS_PRODUCTION_OK: 100 maps, 6000 turns, all 12 terrain/level combinations, both win conditions.
+ATLAS_BUILD_RESULT=Succeeded
+
+970D9CACEB99183EB9B59BA9769BB33F83D85791069949EA23B9C6E3B01AE0AF  server/index.js
+970D9CACEB99183EB9B59BA9769BB33F83D85791069949EA23B9C6E3B01AE0AF  Assets/StreamingAssets/P2PHost/index.js
+970D9CACEB99183EB9B59BA9769BB33F83D85791069949EA23B9C6E3B01AE0AF  Build/Candidate/AtlasDeAethria/Atlas de Aethria_Data/StreamingAssets/P2PHost/index.js

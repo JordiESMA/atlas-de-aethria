@@ -1,6 +1,6 @@
 {
   "name": "islas-en-disputa-server",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Servidor temporal de salas para Islas en disputa",
   "scripts": { "start": "node index.js", "test": "node --test tests/production.test.js" },

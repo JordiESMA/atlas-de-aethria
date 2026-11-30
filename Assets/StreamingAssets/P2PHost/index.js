@@ -4,8 +4,7 @@ const crypto = require('node:crypto');
 const PORT = Number(process.env.PORT || 3080);
 const MAX_TURNS = 60;
 const ROOMS = new Map();
-const LAND = ['farm', 'factory', 'mine', 'barracks'];
-const PRODUCTION_NUMBERS = [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+const ECONOMIC_SITES = ['farm', 'factory', 'mine'];
 const MAX_LEVEL = 3;
 
 function shuffle(items) {
@@ -42,17 +41,26 @@ function makeRoom(name) {
   do { code = crypto.randomBytes(3).toString('hex').toUpperCase(); } while (ROOMS.has(code));
   const board = [];
   for (let x = 0; x < 5; x++) for (let y = 0; y < 4; y++) {
-    board.push({ x, y, land: 'barracks', productionNumber: 0, owner: -1, troops: 0, hasBuilding: false, level: 0 });
+    board.push({ x, y, land: 'barracks', productionNumber: 0, owner: -1, troops: 0, hasBuilding: false, level: 0, attackReadyTurn: 0 });
   }
   const at = (x, y) => board.find(z => z.x === x && z.y === y);
   Object.assign(at(0, 1), { land: 'capital', productionNumber: 0, owner: 0, troops: 4, hasBuilding: true, level: 2 });
   Object.assign(at(4, 2), { land: 'capital', productionNumber: 0, owner: 1, troops: 4, hasBuilding: true, level: 2 });
   const sites = board.filter(z => z.land !== 'capital');
   shuffle(sites);
-  sites.forEach((z, i) => { z.productionNumber = PRODUCTION_NUMBERS[i]; });
-  shuffle(sites);
-  for (const capital of [at(0, 1), at(4, 2)]) sites.splice(sites.findIndex(z => adjacent(z, capital)), 1);
-  sites.forEach((z, i) => { z.land = LAND[i % LAND.length]; });
+  const blueCamp = sites.find(z => adjacent(z, at(0, 1)));
+  const redCamp = at(4 - blueCamp.x, 3 - blueCamp.y);
+  blueCamp.productionNumber = crypto.randomInt(2) === 0 ? 5 : 9;
+  redCamp.productionNumber = 14 - blueCamp.productionNumber;
+  const remaining = sites.filter(z => z !== blueCamp && z !== redCamp);
+  const numbers = [2, 3, 3, 4, 4, 5, 6, 6, 8, 8, 9, 10, 10, 11, 11, 12];
+  shuffle(numbers);
+  let inlandCamps = 0, economicSites = 0;
+  remaining.forEach((z, i) => {
+    z.productionNumber = numbers[i];
+    if (inlandCamps < 4 && !adjacent(z, at(0, 1)) && !adjacent(z, at(4, 2))) inlandCamps++;
+    else z.land = ECONOMIC_SITES[economicSites++ % ECONOMIC_SITES.length];
+  });
   const room = {
     code, createdAt: Date.now(), status: 'waiting', board,
     players: [{ name: String(name || 'Jugador azul').slice(0, 18), token: crypto.randomBytes(16).toString('hex'), gold: 12, food: 8, materials: 6 }, null],
@@ -153,6 +161,7 @@ function applyAction(room, player, body) {
     if (!from || from.owner !== player || !adjacent(from, to) || to.owner >= 0) return 'Compra una zona neutral vecina a una zona tuya.';
     if (room.players[player].gold < 5) return 'Comprar una zona cuesta 5 monedas.';
     room.players[player].gold -= 5; to.owner = player; to.troops = 1; to.level = 1; message = 'Zona comprada por 5 monedas.';
+    to.attackReadyTurn = room.completedTurns + 2;
   } else if (action === 'build') {
     if (!from || from.owner !== player || from.land === 'capital' || from.level < 1 || from.level >= MAX_LEVEL)
       return 'Elige un territorio propio de nivel 1 o 2 para mejorarlo.';
@@ -170,11 +179,13 @@ function applyAction(room, player, body) {
     if (!from || from.owner !== player || !to || to.owner !== player || !adjacent(from, to) || from.troops < 2) return 'Mueve una tropa a una zona propia vecina.';
     from.troops--; to.troops++; message = 'Has movido una tropa.';
   } else if (action === 'attack') {
+    if (from && from.owner === player && from.attackReadyTurn > room.completedTurns) return 'Este territorio podrá atacar en tu próximo turno.';
     if (!from || from.owner !== player || !to || to.owner === player || !adjacent(from, to) || from.troops < 2) return 'Ataca una zona vecina neutral o rival con 2 tropas.';
     const attack = from.troops + crypto.randomInt(1, 7);
     const defense = (to.owner < 0 ? Math.max(1, to.troops) : to.troops) + crypto.randomInt(1, 7);
     if (attack > defense) {
       const oldOwner = to.owner; to.owner = player; to.level = Math.max(1, to.level); to.troops = Math.max(1, from.troops - 1); from.troops = 1;
+      to.attackReadyTurn = room.completedTurns + 2;
       if (to.land === 'capital' && oldOwner !== player) {
         room.finished = true; room.status = 'finished'; room.winner = player; room.message = `${room.players[player].name} conquistó la capital y gana.`;
         notify(room); return null;
