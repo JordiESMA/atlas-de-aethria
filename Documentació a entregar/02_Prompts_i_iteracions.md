@@ -1,5 +1,7 @@
 # Prompts, decisions i iteracions
 
+Aquest document mostra com les peticions van canviar el projecte. Els registres originals disponibles corresponen a Codex. L'ús de ChatGPT per a conversa i d'Antigravity amb Claude per a la base del codi i GPT-OSS per al disseny consta per l'explicació posterior de Jordi del 16/12/2026. No hi ha una transcripció original d'aquestes fases en aquesta entrega i no se n'han reconstruït cites literals. La [memòria](01_Memoria.md) recull els usos de Sol, Luna i Astra explicats per Jordi.
+
 Les cites identificades com a literals provenen dels [extractes de conversa](03_Extractes_converses.md). La resta de directrius són resums de la [bitàcola](Bitacora-IA.md), no transcripcions inventades. Les respostes s’expliquen amb paraules pròpies per destacar els camins que va obrir l’agent.
 
 | Etapa | Prompt o directriu | Què va proposar o detectar l’agent | Resultat i aprenentatge |

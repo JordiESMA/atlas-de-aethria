@@ -1,4 +1,18 @@
-# Verificació de l’entrega
+# Verificació de l'entrega
+
+## Comprovacions repetides el 16/12/2026
+
+S'han executat sobre una còpia del codi del commit `c1d14b378e719a6deed9eb4f0c14b3e78e6312f1`, durant la reorganització documental, amb Node.js v24.13.0.
+
+| Ordre | Resultat | Abast |
+|---|---|---|
+| `node --check server/index.js` | Correcte. | Sintaxi del servidor. |
+| `node --test server/tests/production.test.js` | 3 proves correctes, 0 errors. | Producció, costos, accions i dos clients HTTP que completen 60 torns i consulten el resultat. |
+| `node server/tests/opening-balance.js` | 0/5.000 victòries d'obertura de J1. | La mateixa estratègia concreta d'atac directe amb la restricció vigent. |
+
+Aquesta repetició no inclou compilar Unity ni jugar entre dos ordinadors físics. Les evidències de compilació i revisió visual que segueixen són les registrades al novembre.
+
+## Registre de l'entrega del 30/11/2026
 
 Comprovacions del 30/11/2026. La release 1.2.1 conserva les regles 1.2 i actualitza l’organització de la documentació, la versió del paquet i la sincronització del servei inclòs.
 
@@ -37,6 +51,12 @@ La simulació d’obertures no substitueix una avaluació completa del balanç. 
 1. Amb Node.js 18 o superior, executar les tres ordres de la taula des de l’arrel.
 2. Obrir el projecte amb Unity 6000.6.10f1 i executar **Atlas → Verify production rules**.
 3. Executar **Atlas → Build Windows Player**, que també sincronitza el servei inclòs.
-4. Executar `powershell -ExecutionPolicy Bypass -File documentacion/herramientas/Preparar-Entrega.ps1` des de l’arrel. Genera els dos ZIP i `SHA256SUMS.txt` a `Build/Entrega-1.2.1/` i comprova els fitxers essencials.
+4. Des de l'arrel, executar `powershell -NoProfile -File ".\\Documentació a entregar\\herramientas\\Preparar-Entrega.ps1"`. Genera els dos ZIP i `SHA256SUMS.txt` a `Build/Entrega-Documentacio-Actualitzada/` i comprova els fitxers essencials.
 
-El paquet jugable manté `AtlasDeAethria/` i `documentacion/` com a carpetes germanes. Els binaris es publiquen a Releases; el projecte editable continua a l’arrel de Git.
+Els paquets nous generats per l'eina mantenen `AtlasDeAethria/` i `Documentació a entregar/` com a carpetes germanes. Els ZIP publicats anteriorment poden conservar el nom històric `documentacion/`; no s'han substituït automàticament. El projecte editable continua a l'arrel de Git.
+
+## Comprovació de la reorganització documental · 16/12/2026
+
+S'han validat els enllaços relatius i la sintaxi PowerShell de l'eina d'entrega. Una prova estructural amb fitxers ficticis de build ha generat els dos ZIP i ha comprovat els documents requerits dins de **Documentació a entregar**. Aquesta prova valida l'empaquetatge; no equival a compilar ni executar el joc. Els fitxers ficticis no es publiquen.
+
+El resum de les comprovacions actuals és a [evidències de la reorganització](EVIDENCIES_REORGANITZACIO_2026-12-16.txt). El [registre original](EVIDENCIES.txt) conserva les sortides històriques.

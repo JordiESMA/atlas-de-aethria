@@ -1,0 +1,32 @@
+ATLAS DE AETHRIA - REORGANITZACIO DOCUMENTAL 16/12/2026
+
+Codi de partida comprovat: commit c1d14b378e719a6deed9eb4f0c14b3e78e6312f1
+Node.js: v24.13.0
+No s'ha modificat el codi del joc ni del servidor.
+
+node --check server/index.js
+Resultat: correcte.
+
+node --test server/tests/production.test.js
+Resultat: 3 proves, 3 correctes, 0 errors.
+- 100 taulers i 6.000 tirades: produccio, propietaris i reforc de capitals.
+- Compra, costos i limits de millora, reclutament, moviment i conquesta.
+- Dos clients HTTP: 60 torns, rebuig d'accions repetides i consulta del resultat.
+
+node server/tests/opening-balance.js
+Resultat amb la restriccio d'atac: 0 victòries de J1 en 5.000 obertures.
+La dada anterior de 84,7 % es conserva com a referencia historica.
+La comprovacio es limita a aquella estrategia concreta.
+
+DOCUMENTACIO I EMPAQUETATGE
+- Enllacos Markdown relatius comprovats contra els camins finals del repositori: 0 trencats.
+- Missatges originals de 03_Extractes_converses.md conservats sense modificar.
+- Script Preparar-Entrega.ps1: analisi sintactica PowerShell correcta.
+- Prova estructural del script amb fitxers ficticis de build: correcta.
+- Els dos ZIP es generen i comproven els documents requerits sota "Documentació a entregar".
+- Els fitxers ficticis son exclusivament de la prova local i no s'inclouen al repositori.
+
+LIMITS
+Aquesta revisio no recompila Unity ni prova el joc entre dos ordinadors fisics.
+No s'han substituit els binaris ni els ZIP de la release publicada.
+Les guies PDF/Word i les captures originals es conserven com a material historic.

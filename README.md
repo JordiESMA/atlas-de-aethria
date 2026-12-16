@@ -2,11 +2,13 @@
 
 Juego de estrategia por turnos para dos personas en Windows. Cada jugador dirige un reino en una isla de 20 territorios. Los dados activan la producción de los edificios y cada jugador decide cuándo gastar sus recursos, mover tropas y terminar su turno. Ganas al conquistar la capital rival o por puntuación tras 30 rondas.
 
-**[Última versión publicada para Windows](https://github.com/JordiESMA/atlas-de-aethria/releases/latest/download/Atlas-de-Aethria-P2P-Entrega.zip)** · **[Documentación y entrega de la actividad](documentacion/README.md)** · **[Guía de instalación y juego (PDF)](documentacion/Guia_de_juego_Atlas_de_Aethria.pdf)**
+**[Última versión publicada para Windows](https://github.com/JordiESMA/atlas-de-aethria/releases/latest/download/Atlas-de-Aethria-P2P-Entrega.zip)** · **[Documentació a entregar](Documentaci%C3%B3%20a%20entregar/README.md)** · **[Guía de instalación y juego (PDF)](Documentaci%C3%B3%20a%20entregar/Guia_de_juego_Atlas_de_Aethria.pdf)**
 
-La entrega **1.2.1** conserva las reglas de la versión 1.2 y reúne la documentación académica. La guía PDF y Word describe la base 1.1; consulta también las [reglas vigentes](documentacion/06_Regles_1.2.md), incluida la espera para atacar desde territorios recién adquiridos. Ambos equipos deben abrir la misma versión.
+La carpeta **[Documentació a entregar](Documentaci%C3%B3%20a%20entregar/README.md)** contiene el enunciado completo, la correspondencia con los requisitos, el proceso con IA, la arquitectura del multijugador y las evidencias. La documentación está actualizada en el repositorio; los ZIP publicados anteriormente conservan su contenido histórico.
 
-![Un cuartel de nivel 2 con su producción actual y la vista previa de la mejora a nivel 3](documentacion/Capturas/Nivel-2.jpg)
+La entrega **1.2.1** conserva las reglas de la versión 1.2 y reúne la documentación académica. La guía PDF y Word describe la base 1.1; consulta también las [reglas vigentes](Documentaci%C3%B3%20a%20entregar/06_Regles_1.2.md), incluida la espera para atacar desde territorios recién adquiridos. Ambos equipos deben abrir la misma versión.
+
+![Un cuartel de nivel 2 con su producción actual y la vista previa de la mejora a nivel 3](Documentaci%C3%B3%20a%20entregar/Capturas/Nivel-2.jpg)
 
 ## Jugar por primera vez
 
@@ -53,9 +55,9 @@ Las reglas y la interfaz están en [Assets/Scripts/Conquest](Assets/Scripts/Conq
 
 ## Material para la presentación
 
-- [Documentación y entrega](documentacion/README.md): memoria en catalán, correspondencia con el enunciado, prompts, extractos reales, guion de exposición y verificación.
-- [Guía en PDF](documentacion/Guia_de_juego_Atlas_de_Aethria.pdf) y [versión editable en Word](documentacion/Guia_de_juego_Atlas_de_Aethria.docx), junto con las [reglas vigentes](documentacion/06_Regles_1.2.md).
-- [Bitácora del desarrollo con IA](documentacion/Bitacora-IA.md), con los prompts resumidos, las decisiones, los fallos encontrados y las comprobaciones realizadas.
-- [Capturas del juego](documentacion/Capturas) y [propuesta visual original](documentacion/Propuesta_visual_casillas_y_niveles.png).
+- [Documentación y entrega](Documentaci%C3%B3%20a%20entregar/README.md): memoria en catalán, correspondencia con el enunciado, prompts, extractos reales, guion de exposición y verificación.
+- [Guía en PDF](Documentaci%C3%B3%20a%20entregar/Guia_de_juego_Atlas_de_Aethria.pdf) y [versión editable en Word](Documentaci%C3%B3%20a%20entregar/Guia_de_juego_Atlas_de_Aethria.docx), junto con las [reglas vigentes](Documentaci%C3%B3%20a%20entregar/06_Regles_1.2.md).
+- [Bitácora del desarrollo con IA](Documentaci%C3%B3%20a%20entregar/Bitacora-IA.md), con los prompts resumidos, las decisiones, los fallos encontrados y las comprobaciones realizadas.
+- [Capturas del juego](Documentaci%C3%B3%20a%20entregar/Capturas) y [propuesta visual original](Documentaci%C3%B3%20a%20entregar/Propuesta_visual_casillas_y_niveles.png).
 
 La revisión de la versión 1.1.0 cubre 100 mapas y 6.000 tiradas en cada motor, las dos condiciones de victoria y las pantallas a 1280 × 720 y 1024 × 768. Dos clientes de Unity en un mismo PC completaron una partida por invitación. Queda pendiente probar entre dos ordenadores físicos. Para repetir las pruebas de reglas, usa **Atlas → Verify production rules** en Unity y ejecuta `npm test` en la carpeta `server`.
